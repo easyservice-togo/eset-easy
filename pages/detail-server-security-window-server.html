@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ESET Server Security pour Windows Server</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS principaux -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/dropdown-nav.css">
+
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.5.1/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.5.1/uicons-brands/css/uicons-brands.css'>
+
+    <style>
+        /* Accordion Styling */
+        .accordion-header {
+            cursor: pointer;
+            padding: 15px 25px;
+            background: #183884;
+            color: #fff;
+            font-weight: 700;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: left;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion-header::after {
+            content: '▼';
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active {
+            background: #d9710e;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            margin-bottom: 0;
+        }
+
+        .accordion-header.active::after {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-top: none;
+            margin-bottom: 20px;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Overview Cards */
+        .overview-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1 1 300px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Tableau DEMANDES SYSTÈME */
+        .system-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #fff;
+        }
+
+        .system-table th,
+        .system-table td {
+            border: 1px solid #e1e8ed;
+            padding: 15px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .system-table th {
+            background: #f8fbff;
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        .system-table tbody tr:nth-child(even) {
+            background: #fcfcfc;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="company-info">
+                <img src="../images/products/logoeasyservices.png" alt="EASY SERVICES"
+                    style="height: 30px; margin-right: 10px; vertical-align: middle;">
+                <span class="licensed-badge">Partenaire GOLD ESET</span>
+                <a href="mailto:eset.easy@easyservices.tg" class="email-link">eset.easy@easyservices.tg</a>
+            </div>
+            <div class="user-actions">
+                <a href="../pages/login.html" class="user-link">Compte Client</a>
+                <a href="../pages/cart.html" class="cart-link">
+                    Mon panier <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="../images/products/eset.png" alt="ESET Logo"
+                    style="height: 40px; margin-right: 10px; vertical-align: middle;">
+                <span style="color: #17939e;">ESET</span>
+                <span style="color: var(--primary-color); margin-left: 8px;">EASY</span>
+            </div>
+            <button class="menu-toggle" aria-label="Menu"><i class="fi fi-rr-menu-burger"></i></button>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="mobile-nav-header">
+                        <div class="mobile-nav-top">
+                            <img src="../images/products/logoeasyservices.png" alt="EASY SERVICES" class="mobile-logo">
+                            <button class="menu-close"><i class="fi fi-rr-cross"></i></button>
+                        </div>
+                        <div class="mobile-nav-details">
+                            <span class="licensed-badge">Partenaire GOLD ESET</span>
+                            <a href="mailto:eset.easy@easyservices.tg"
+                                class="email-link-mobile">eset.easy@easyservices.tg</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="../index.html" class="nav-link">Accueil</a></li>
+
+                    <!-- Dropdown Produits -->
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Produits <i
+                                class="fi fi-rr-angle-small-down arrow"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-column">
+                                    <h4>Pour la Maison</h4>
+                                    <a href="pour-la-maison.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-home"></i></span>
+                                        <div>
+                                            <strong>Solutions Particuliers</strong>
+                                            <p>Protection pour votre foyer</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="dropdown-column">
+                                    <h4>Pour l'Entreprise</h4>
+                                    <a href="pour-lentreprise.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-building"></i></span>
+                                        <div>
+                                            <strong>Solutions Professionnelles</strong>
+                                            <p>Sécurité pour votre entreprise</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Renouvellements <i
+                                class="fi fi-rr-angle-small-down arrow"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-column">
+                                    <a href="renouvellement-maison.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-home"></i></span>
+                                        <div>
+                                            <strong>Renouvellement Maison</strong>
+                                            <p>Particuliers et familles</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-column">
+                                    <a href="renouvellement-entreprise.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-building"></i></span>
+                                        <div>
+                                            <strong>Renouvellement Entreprise</strong>
+                                            <p>Solutions professionnelles</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="demande-devis.html" class="nav-link">Demande de Devis</a></li>
+
+                    <li class="nav-item search-container">
+                        <div class="search-box">
+                            <input type="text" class="search-input" placeholder="Rechercher...">
+                            <button class="search-btn" aria-label="Rechercher">
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                    </li>
+
+                    <li class="mobile-nav-actions">
+                        <div class="mobile-actions-divider"></div>
+                        <a href="login.html" class="nav-link user-link-mobile"><i class="fi fi-rr-user"></i>
+                            Compte Client</a>
+                        <a href="cart.html" class="nav-link cart-link-mobile"><i class="fi fi-rr-shopping-cart"></i> Mon
+                            panier <span class="cart-count" style="display:inline-block; margin-left:5px;">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="product-detail-hero">
+            <div class="container product-detail-flex">
+                <div class="product-detail-image">
+                    <img src="../images/products/img_3957_1394615795_fr.png"
+                        alt="ESET Server Security pour Windows Server">
+                </div>
+                <div class="product-detail-summary">
+                    <h1>ESET Server Security pour Windows Server</h1>
+                    <p>Protection proactive contre tous les points d'entrées vulnérables du réseau. Sécurisez vos
+                        données critiques et la notoriété de votre entreprise. *Les tarifs incluent le Support Premium.
+                    </p>
+                    <div class="product-detail-pricing">
+                        <span class="from-label">Prix :</span>
+                        <span class="main-price">88,00 €</span>
+                        <span class="license-info">Monposte, Abonnement 1 an</span>
+                    </div>
+                    <div class="product-detail-actions">
+                        <button class="btn btn-primary"
+                            onclick="addToCart('server-security-windows', 'ESET Server Security Windows', 88.00, '1 an', '1 serveur')">Acheter</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tarification -->
+        <section class="product-detail-table-section">
+            <div class="container">
+                <h2>Tarification ESET Server Security</h2>
+
+                <p>Prix en packs de 1-4, 5, 10, 25, ... postes : <a href="#" id="show-packs"
+                        class="font-weight-bold"><strong>Cliquez ici</strong></a></p>
+
+                <div id="packs-container" style="display:none; margin-top:20px;">
+                    <div class="table-responsive">
+                        <table class="product-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>Configuration</th>
+                                    <th>Abonnement 1 an</th>
+                                    <th>Abonnement 2 ans</th>
+                                    <th>Abonnement 3 ans</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1 serveur</td>
+                                    <td>88,00 €</td>
+                                    <td>158,40 €</td>
+                                    <td>237,60 €</td>
+                                    <td><button class="btn btn-primary btn-sm"
+                                            onclick="addToCart('server-security-windows-1', 'ESET Server Security (1 Server)', 88.00, '1 an', '1 serveur')">Acheter</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Pack de 2 serveurs</td>
+                                    <td>148,00 €</td>
+                                    <td>266,40 €</td>
+                                    <td>399,60 €</td>
+                                    <td><button class="btn btn-primary btn-sm"
+                                            onclick="addToCart('server-security-windows-2', 'ESET Server Security (2 Servers)', 148.00, '1 an', '2 serveurs')">Acheter</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Pack de 3 serveurs</td>
+                                    <td>160,00 €</td>
+                                    <td>288,00 €</td>
+                                    <td>432,00 €</td>
+                                    <td><button class="btn btn-primary btn-sm"
+                                            onclick="addToCart('server-security-windows-3', 'ESET Server Security (3 Servers)', 160.00, '1 an', '3 serveurs')">Acheter</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Pack de 4 serveurs</td>
+                                    <td>168,00 €</td>
+                                    <td>302,40 €</td>
+                                    <td>453,00 €</td>
+                                    <td><button class="btn btn-primary btn-sm"
+                                            onclick="addToCart('server-security-windows-4', 'ESET Server Security (4 Servers)', 168.00, '1 an', '4 serveurs')">Acheter</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+                <p>Calculateur de prix licence si nombre de postes différents : <a href="#" id="show-calculator"
+                        class="font-weight-bold"><strong>Cliquez ici</strong></a></p>
+
+                <div id="calculator-container" style="display:none; margin-top:20px;">
+                    <div
+                        style="margin-bottom:20px; background: #f8fbff; padding: 20px; border-radius: 8px; border: 1px solid #e1e8ed;">
+                        <div style="display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap;">
+                            <div class="form-group">
+                                <label for="num-postes">Nombre de serveurs (min 5) :</label>
+                                <input type="number" id="num-postes" min="5" value="5" step="1"
+                                    style="width:70px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label>Durée :</label>
+                                <select id="subscription-period"
+                                    style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                    <option value="0">Abonnement 1 an</option>
+                                    <option value="1">Abonnement 2 ans</option>
+                                    <option value="2">Abonnement 3 ans</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" style="margin-top: 20px;">
+                        <table class="product-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>Abonnement</th>
+                                    <th>Serveurs</th>
+                                    <th>Prix unitaire HT</th>
+                                    <th>TOTAL HT/TTC</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calculator-result-body">
+                                <tr>
+                                    <td id="res-duration">Abonnement 1 an</td>
+                                    <td id="res-postes">5</td>
+                                    <td id="res-unit">33.80 €</td>
+                                    <td id="res-total">169.00 € / 169.00 €</td>
+                                    <td><button class="btn btn-primary btn-sm" id="calc-buy-btn">Acheter</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="product-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>Intervalle serveurs</th>
+                                    <th>Abonnement 1 an</th>
+                                    <th>Abonnement 2 ans</th>
+                                    <th>Abonnement 3 ans</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>De 5 à 10 serveurs</td>
+                                    <td>33,80 €</td>
+                                    <td>60,80 €</td>
+                                    <td>91,30 €</td>
+                                    <td><button class="btn btn-primary btn-sm"
+                                            onclick="openCalculator(5)">Acheter</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vue d'ensemble -->
+        <section class="product-detail-accordion-section container" style="margin-top: 40px;">
+            <div class="accordion-item">
+                <button class="accordion-header active">VUE D'ENSEMBLE</button>
+                <div class="accordion-content active">
+                    <p>ESET Server Security pour Windows Server est conçu pour fournir aux entreprises une protection
+                        proactive contre tous les points d'entrées vulnérables du réseau. Cette solution légère et
+                        puissante garantit que vos serveurs dépensent leur énergie sur des tâches critiques tout en
+                        restant parfaitement protégés.</p>
+
+                    <div class="overview-cards">
+                        <div class="card">
+                            <h3>Gestion & Visibilité</h3>
+                            <ul>
+                                <li><strong>Administration centralisée :</strong> Gestion facilitée via la console à
+                                    distance pour le déploiement et la configuration.</li>
+                                <li><strong>Serveur Miroir (LAN) :</strong> Créez un centre local de mises à jour pour
+                                    optimiser la bande passante.</li>
+                                <li><strong>Rapports complets :</strong> Visualisez l'état du parc en temps réel avec
+                                    des journaux détaillés.</li>
+                                <li><strong>Visualisation globale :</strong> Localisez et nettoyez rapidement les
+                                    infections sur tout le réseau.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Fonctionnalités Clés</h3>
+                            <ul>
+                                <li><strong>Technologie ThreatSense® :</strong> Intelligence artificielle pour détecter
+                                    les nouvelles variantes de menaces.</li>
+                                <li><strong>Self Defense :</strong> Empêche les logiciels malveillants de désactiver la
+                                    protection.</li>
+                                <li><strong>Compatibilité Cisco NAC :</strong> Intégration totale avec le contrôle
+                                    d'admission réseau de Cisco.</li>
+                                <li><strong>Diagnostics avancés :</strong> ESET SysInspector pour identifier les causes
+                                    des problèmes système.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demandes Système -->
+        <section class="product-detail-accordion-section container">
+            <div class="accordion-item">
+                <button class="accordion-header">DEMANDES SYSTÈME</button>
+                <div class="accordion-content">
+                    <table class="system-table">
+                        <thead>
+                            <tr>
+                                <th>Composant</th>
+                                <th>Configuration requise</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Processeur</strong></td>
+                                <td>Intel ou AMD x86/x64</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Windows Server</strong></td>
+                                <td>2022, 2019, 2016, 2012 R2, 2012</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Serveurs Spécifiques</strong></td>
+                                <td>Storage Server 2016/2012 | MultiPoint Server 2012/2011/2010 | Small Business Server
+                                    2011</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 ESET EASY. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dropdown-nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Accordéon
+            const headers = document.querySelectorAll('.accordion-header');
+            headers.forEach(header => {
+                header.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    this.nextElementSibling.classList.toggle('active');
+                });
+            });
+
+            // Toggle Sections
+            const showPacksBtn = document.getElementById("show-packs");
+            const packsContainer = document.getElementById("packs-container");
+            const showCalcBtn = document.getElementById("show-calculator");
+            const calcContainer = document.getElementById("calculator-container");
+
+            showPacksBtn?.addEventListener("click", function (e) {
+                e.preventDefault();
+                packsContainer.style.display = packsContainer.style.display === "none" ? "block" : "none";
+            });
+
+            showCalcBtn?.addEventListener("click", function (e) {
+                e.preventDefault();
+                calcContainer.style.display = calcContainer.style.display === "none" ? "block" : "none";
+                updatePrice();
+            });
+
+            // Calculateur
+            const numInput = document.getElementById("num-postes");
+            const periodSelect = document.getElementById("subscription-period");
+            const resDuration = document.getElementById("res-duration");
+            const resPostes = document.getElementById("res-postes");
+            const resUnit = document.getElementById("res-unit");
+            const resTotal = document.getElementById("res-total");
+            const calcBuyBtn = document.getElementById("calc-buy-btn");
+
+            const pricing = [
+                { min: 5, max: 10, prices: [33.80, 60.80, 91.30] }
+            ];
+
+            function updatePrice() {
+                let n = parseInt(numInput.value) || 5;
+                if (n < 5) n = 5;
+                let pIdx = parseInt(periodSelect.value);
+                let periods = ["Abonnement 1 an", "Abonnement 2 ans", "Abonnement 3 ans"];
+
+                // For this product, we only have one tier provided (5-10)
+                let tier = pricing[0];
+                let unit = tier.prices[pIdx];
+                let total = unit * n;
+
+                resDuration.textContent = periods[pIdx];
+                resPostes.textContent = n;
+                resUnit.textContent = unit.toFixed(2) + " €";
+                resTotal.textContent = total.toFixed(2) + " € / " + total.toFixed(2) + " €";
+
+                if (calcBuyBtn) {
+                    calcBuyBtn.setAttribute("onclick", `addToCart('server-security-windows-qty', 'ESET Server Security Windows', ${total.toFixed(2)}, '${periods[pIdx]}', '${n} serveurs')`);
+                }
+            }
+
+            window.openCalculator = function (qty) {
+                if (calcContainer && numInput) {
+                    calcContainer.style.display = "block";
+                    numInput.value = qty;
+                    updatePrice();
+                    calcContainer.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            numInput?.addEventListener("input", updatePrice);
+            periodSelect?.addEventListener("change", updatePrice);
+
+            // Initial price
+            updatePrice();
+        });
+    </script>
+    <script src="../js/cart.js"></script>
+</body>
+
+</html>

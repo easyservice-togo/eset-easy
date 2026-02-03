@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande de Devis - ESET NOD32</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/dropdown-nav.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.5.1/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.5.1/uicons-brands/css/uicons-brands.css'>
+</head>
+
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="company-info">
+                <img src="../images/products/logoeasyservices.png" alt="EASY SERVICES"
+                    style="height: 30px; margin-right: 10px; vertical-align: middle;">
+                <span class="licensed-badge">Partenaire GOLD ESET</span>
+                <a href="mailto:eset.easy@easyservices.tg" class="email-link">eset.easy@easyservices.tg</a>
+            </div>
+            <div class="user-actions">
+                <a href="login.html" class="user-link">Compte Client</a>
+                <a href="cart.html" class="cart-link">
+                    Mon panier <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="../images/products/eset.png" alt="ESET Logo"
+                    style="height: 40px; margin-right: 10px; vertical-align: middle;">
+                <span style="color: #17939e;">ESET</span>
+                <span style="color: var(--primary-color); margin-left: 8px;">EASY</span>
+            </div>
+            <button class="menu-toggle" aria-label="Menu"><i class="fi fi-rr-menu-burger"></i></button>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="mobile-nav-header">
+                        <div class="mobile-nav-top">
+                            <img src="../images/products/logoeasyservices.png" alt="EASY SERVICES" class="mobile-logo">
+                            <button class="menu-close"><i class="fi fi-rr-cross"></i></button>
+                        </div>
+                        <div class="mobile-nav-details">
+                            <span class="licensed-badge">Partenaire GOLD ESET</span>
+                            <a href="mailto:eset.easy@easyservices.tg"
+                                class="email-link-mobile">eset.easy@easyservices.tg</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="../index.html" class="nav-link">Accueil</a></li>
+
+                    <!-- Dropdown Produits -->
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Produits <i
+                                class="fi fi-rr-angle-small-down arrow"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-column">
+                                    <h4>Pour la Maison</h4>
+                                    <a href="pour-la-maison.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-home"></i></span>
+                                        <div>
+                                            <strong>Solutions Particuliers</strong>
+                                            <p>Protection pour votre foyer</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="dropdown-column">
+                                    <h4>Pour l'Entreprise</h4>
+                                    <a href="pour-lentreprise.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-building"></i></span>
+                                        <div>
+                                            <strong>Solutions Professionnelles</strong>
+                                            <p>Sécurité pour votre entreprise</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Dropdown Renouvellements -->
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Renouvellements <i
+                                class="fi fi-rr-angle-small-down arrow"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-column">
+                                    <a href="renouvellement-maison.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-home"></i></span>
+                                        <div>
+                                            <strong>Renouvellement Maison</strong>
+                                            <p>Particuliers et familles</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-column">
+                                    <a href="renouvellement-entreprise.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-building"></i></span>
+                                        <div>
+                                            <strong>Renouvellement Entreprise</strong>
+                                            <p>Solutions professionnelles</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="demande-devis.html" class="nav-link active">Demande de Devis</a></li>
+
+                    <!-- Search Bar -->
+                    <li class="nav-item search-container">
+                        <div class="search-box">
+                            <input type="text" class="search-input" placeholder="Rechercher...">
+                            <button class="search-btn" aria-label="Rechercher">
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                    </li>
+
+                    <li class="mobile-nav-actions">
+                        <div class="mobile-actions-divider"></div>
+                        <a href="login.html" class="nav-link user-link-mobile"><i class="fi fi-rr-user"></i>
+                            Compte Client</a>
+                        <a href="cart.html" class="nav-link cart-link-mobile"><i class="fi fi-rr-shopping-cart"></i>
+                            Mon panier <span class="cart-count"
+                                style="display:inline-block; margin-left:5px;">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Demande de Devis</h1>
+            <p>Obtenez un devis personnalisé pour vos besoins en sécurité informatique</p>
+        </div>
+    </section>
+
+    <!-- Quote Form Section -->
+    <section class="section">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2 class="section-title">Formulaire de Demande</h2>
+                <p class="section-subtitle">Remplissez ce formulaire et nous vous répondrons dans les plus brefs délais
+                </p>
+
+                <form onsubmit="handleQuoteSubmit(event)"
+                    style="background-color: white; padding: 40px; border-radius: 10px; box-shadow: var(--shadow);">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 20px;">Informations de Contact</h3>
+
+                    <div class="form-group">
+                        <label class="form-label">Type de client *</label>
+                        <select class="form-select" required>
+                            <option value="">Sélectionnez...</option>
+                            <option value="particulier">Particulier</option>
+                            <option value="entreprise">Entreprise</option>
+                            <option value="administration">Administration</option>
+                            <option value="education">Éducation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nom / Raison sociale *</label>
+                        <input type="text" class="form-input" required placeholder="Votre nom ou nom de l'entreprise">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-input" required placeholder="votre@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Téléphone</label>
+                        <input type="tel" class="form-input" placeholder="+33 1 23 45 67 89">
+                    </div>
+
+                    <h3 style="color: var(--secondary-color); margin: 30px 0 20px;">Détails de la Demande</h3>
+
+                    <div class="form-group">
+                        <label class="form-label">Produit souhaité *</label>
+                        <select class="form-select" required>
+                            <option value="">Sélectionnez un produit...</option>
+                            <optgroup label="Pour la maison">
+                                <option value="nod32-2026">ESET NOD32 Antivirus 2026</option>
+                                <option value="home-essential">ESET HOME Security Essential 2026</option>
+                                <option value="home-premium">ESET HOME Security Premium 2026</option>
+                                <option value="cybersecurity-pro">ESET Cyber Security Pro (Mac)</option>
+                                <option value="mobile-security">ESET Mobile Security</option>
+                            </optgroup>
+                            <optgroup label="Pour l'entreprise">
+                                <option value="small-business">ESET Small Business Security</option>
+                                <option value="protect-entry">ESET PROTECT Entry</option>
+                                <option value="protect-advanced">ESET PROTECT Advanced</option>
+                                <option value="protect-complete">ESET PROTECT Complete</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nombre de licences *</label>
+                        <input type="number" class="form-input" required min="1" placeholder="Ex: 10" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Durée souhaitée *</label>
+                        <select class="form-select" required>
+                            <option value="1">1 an</option>
+                            <option value="2">2 ans</option>
+                            <option value="3">3 ans</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Type de demande</label>
+                        <select class="form-select">
+                            <option value="nouveau">Nouvelle licence</option>
+                            <option value="renouvellement">Renouvellement</option>
+                            <option value="augmentation">Augmentation de licence</option>
+                            <option value="migration">Migration depuis un autre antivirus</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Message / Besoins spécifiques</label>
+                        <textarea class="form-textarea"
+                            placeholder="Décrivez vos besoins particuliers, questions ou commentaires..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" required>
+                            <span>J'accepte que mes données soient utilisées pour traiter ma demande de devis *</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Envoyer ma
+                        demande</button>
+                </form>
+
+                <div style="margin-top: 50px;">
+                    <div
+                        style="background-color: #f8f9fa; border-left: 5px solid var(--secondary-color); padding: 30px; border-radius: 8px; margin-bottom: 30px;">
+                        <h3 style="color: var(--secondary-color); margin-bottom: 20px; font-size: 1.3em;">
+                            COORDONNÉES RÉSERVÉES AU SERVICE COMMERCIAL ESET/NOD32
+                        </h3>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                            <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                <i class="fi fi-rr-check-circle"
+                                    style="color: var(--primary-color); margin-top: 3px;"></i>
+                                <span>Commandes et suivi de commandes Eset Nod32</span>
+                            </li>
+                            <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                <i class="fi fi-rr-check-circle"
+                                    style="color: var(--primary-color); margin-top: 3px;"></i>
+                                <span>Demandes de devis personnalisé</span>
+                            </li>
+                            <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                <i class="fi fi-rr-check-circle"
+                                    style="color: var(--primary-color); margin-top: 3px;"></i>
+                                <span>Renouvellement de licences antivirus Eset Nod32</span>
+                            </li>
+                        </ul>
+
+                        <div
+                            style="background-color: #fff; padding: 20px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                            <p style="margin-bottom: 12px; font-weight: bold; color: var(--secondary-color);">
+                                Service clients EASY SERVICES
+                            </p>
+                            <p style="margin-bottom: 8px; font-size: 0.95em; color: #666;">Togo, Afrique francophone</p>
+                            <p style="margin-bottom: 8px;">
+                                <strong>Tél :</strong> <a href="tel:+22822207242"
+                                    style="color: var(--primary-color); text-decoration: none;">(+228) 22 20 72 42</a> /
+                                <a href="tel:+22898384141"
+                                    style="color: var(--primary-color); text-decoration: none;">98 38 41 41</a>
+                            </p>
+                            <p style="margin-bottom: 8px;">
+                                <strong>E-mail :</strong> <a href="mailto:eset.easy@easyservices.tg"
+                                    style="color: var(--primary-color); text-decoration: none;">eset.easy@easyservices.tg</a>
+                            </p>
+                            <p style="margin-bottom: 8px;">
+                                <strong>Adresse :</strong> Adewui non loin de l'ambassade du Sénégal, Lomé
+                            </p>
+                            <p>
+                                <strong>Site web :</strong> <a href="https://easyservices.tg/index.html" target="_blank"
+                                    style="color: var(--primary-color); text-decoration: none;">https://easyservices.tg/</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background-color: #fff4e5; border: 1px solid #ffe5cc; padding: 25px; border-radius: 8px; display: flex; gap: 20px; align-items: flex-start;">
+                        <i class="fi fi-rr-info" style="font-size: 1.5em; color: #d9710e; margin-top: 2px;"></i>
+                        <div>
+                            <h4 style="margin: 0 0 10px 0; color: #a35200;">Note importante sur vos références de
+                                commande</h4>
+                            <p style="margin: 0; font-size: 0.92em; line-height: 1.6; color: #5c4021;">
+                                Les commandes passées sur nos sites incluent les lettres <strong>"ENA"</strong> suivies
+                                de la date de la commande et un numéro d'ordre.
+                                <br><em>Exemple : ENA141008-123456.</em>
+                                <br><br>
+                                Si votre numéro de référence commande n'est pas de ce type, cela signifie que vous avez
+                                passé commande auprès d'une autre société que nous vous invitons à contacter
+                                directement.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../images/products/eset.png" alt="ESET Logo"
+                            style="height: 35px; margin-right: 10px; vertical-align: middle;">
+                        <span style="color: #fff;">ESET</span>
+                        <span style="color: var(--primary-color); margin-left: 8px;">EASY</span>
+                    </div>
+                    <p>
+                        Boutique en ligne officielle de solutions ESET. Protégez votre vie numérique avec les
+                        technologies antivirus les plus récompensées au monde.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fi fi-brands-twitter-alt"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fi fi-brands-linkedin"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fi fi-brands-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product Links -->
+                <div class="footer-section">
+                    <h5>Produits</h5>
+                    <ul class="footer-list">
+                        <li><a href="pour-la-maison.html">Pour la maison</a></li>
+                        <li><a href="pour-lentreprise.html">Pour l'entreprise</a></li>
+                        <li><a href="comparatif.html">Comparatif</a></li>
+                        <li><a href="download.html">Versions d'essai</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div class="footer-section">
+                    <h5>Services</h5>
+                    <ul class="footer-list">
+                        <li><a href="renouvellement-maison.html">Renouvellement</a></li>
+                        <li><a href="augmentation-licence.html">Augmentation</a></li>
+                        <li><a href="login.html">Compte Client</a></li>
+                        <li><a href="demande-devis.html">Aide & Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="footer-section">
+                    <h5>Contact</h5>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fi fi-rr-envelope"></i>
+                            <span>eset.easy@easyservices.tg</span>
+                        </li>
+                        <li>
+                            <i class="fi fi-rr-phone-call"></i>
+                            <span>(+228) 22 20 72 42 / 98 38 41 41</span>
+                        </li>
+                        <li>
+                            <i class="fi fi-rr-marker"></i>
+                            <span>Lomé, Qte Adewui non loin de l'ambassade du Sénégal</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2026 ESET EASY. Tous droits réservés.
+                    <a href="https://easyservices.tg" target="_blank" class="ms-2">Réalisé par EASY SERVICES</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/dropdown-nav.js"></script>
+    <script>
+        function handleQuoteSubmit(event) {
+            event.preventDefault();
+            alert('Votre demande de devis a été envoyée avec succès!\n\nNous vous répondrons dans les plus brefs délais à l\'adresse email indiquée.\n\n(Ceci est une démonstration)');
+            event.target.reset();
+            return false;
+        }
+    </script>
+    <script src="../js/cart.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESET Pour la Maison - Solutions Antivirus Particuliers</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/dropdown-nav.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.5.1/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.5.1/uicons-brands/css/uicons-brands.css'>
+</head>
+
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="company-info">
+                <img src="../images/products/logoeasyservices.png" alt="EASY SERVICES"
+                    style="height: 30px; margin-right: 10px; vertical-align: middle;">
+                <span class="licensed-badge">Partenaire GOLD ESET</span>
+                <a href="mailto:eset.easy@easyservices.tg" class="email-link">eset.easy@easyservices.tg</a>
+            </div>
+            <div class="user-actions">
+                <a href="login.html" class="user-link">Compte Client</a>
+                <a href="cart.html" class="cart-link">
+                    Mon panier <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="../images/products/eset.png" alt="ESET Logo"
+                    style="height: 40px; margin-right: 10px; vertical-align: middle;">
+                <span style="color: #17939e;">ESET</span>
+                <span style="color: var(--primary-color); margin-left: 8px;">EASY</span>
+            </div>
+            <button class="menu-toggle" aria-label="Menu"><i class="fi fi-rr-menu-burger"></i></button>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="mobile-nav-header">
+                        <div class="mobile-nav-top">
+                            <img src="../images/products/logoeasyservices.png" alt="EASY SERVICES" class="mobile-logo">
+                            <button class="menu-close"><i class="fi fi-rr-cross"></i></button>
+                        </div>
+                        <div class="mobile-nav-details">
+                            <span class="licensed-badge">Partenaire GOLD ESET</span>
+                            <a href="mailto:eset.easy@easyservices.tg"
+                                class="email-link-mobile">eset.easy@easyservices.tg</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="../index.html" class="nav-link">Accueil</a></li>
+
+                    <!-- Dropdown Produits -->
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Produits <i
+                                class="fi fi-rr-angle-small-down arrow"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-column">
+                                    <h4>Pour la Maison</h4>
+                                    <a href="pour-la-maison.html" class="dropdown-item active">
+                                        <span class="item-icon"><i class="fi fi-rr-home"></i></span>
+                                        <div>
+                                            <strong>Solutions Particuliers</strong>
+                                            <p>Protection pour votre foyer</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="dropdown-column">
+                                    <h4>Pour l'Entreprise</h4>
+                                    <a href="pour-lentreprise.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-building"></i></span>
+                                        <div>
+                                            <strong>Solutions Professionnelles</strong>
+                                            <p>Sécurité pour votre entreprise</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Dropdown Renouvellements -->
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Renouvellements <i
+                                class="fi fi-rr-angle-small-down arrow"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-column">
+                                    <a href="renouvellement-maison.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-home"></i></span>
+                                        <div>
+                                            <strong>Renouvellement Maison</strong>
+                                            <p>Particuliers et familles</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-column">
+                                    <a href="renouvellement-entreprise.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-building"></i></span>
+                                        <div>
+                                            <strong>Renouvellement Entreprise</strong>
+                                            <p>Solutions professionnelles</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="demande-devis.html" class="nav-link">Demande de Devis</a></li>
+
+                    <!-- Search Bar -->
+                    <li class="nav-item search-container">
+                        <div class="search-box">
+                            <input type="text" class="search-input" placeholder="Rechercher...">
+                            <button class="search-btn" aria-label="Rechercher">
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                    </li>
+
+                    <li class="mobile-nav-actions">
+                        <div class="mobile-actions-divider"></div>
+                        <a href="login.html" class="nav-link user-link-mobile"><i class="fi fi-rr-user"></i>
+                            Compte Client</a>
+                        <a href="cart.html" class="nav-link cart-link-mobile"><i class="fi fi-rr-shopping-cart"></i> Mon
+                            panier <span class="cart-count" style="display:inline-block; margin-left:5px;">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>ESET Pour la Maison</h1>
+            <p>Protection complète pour vous et votre famille</p>
+            <div class="cta-buttons">
+                <a href="comparatif.html" class="btn btn-primary">Comparer les solutions</a>
+                <a href="download.html" class="btn btn-outline">Essai gratuit 30 jours</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Nos Solutions pour Particuliers</h2>
+            <p class="section-subtitle">Choisissez la protection adaptée à vos besoins</p>
+
+            <div class="business-categories-grid">
+
+                <!-- CATEGORY 1: SOLUTIONS MULTI-APPAREILS -->
+                <div class="business-cat-card">
+                    <div class="cat-header">
+                        <i class="fi fi-rr-devices"></i>
+                        <h3>Solutions Tout-en-un (Multidevice)</h3>
+                    </div>
+                    <div class="business-cat-body">
+                        <div class="cat-image-side">
+                            <img src="../images/products/img_5180_fr.png" alt="ESET HOME Security">
+                        </div>
+                        <div class="cat-info-side">
+                            <ul class="business-plist">
+                                <li>
+                                    <span class="p-name">ESET HOME Security Essential VERSION 2026</span>
+                                    <a href="detail-eset-home-security-essential-2026.html" class="p-link">*Fiche et
+                                        tarifs</a>
+                                </li>
+                                <li>
+                                    <span class="p-name">ESET HOME Security Premium VERSION 2026</span>
+                                    <a href="detail-eset-home-security-premium-2026.html" class="p-link">*Fiche et
+                                        tarifs</a>
+                                </li>
+                            </ul>
+                            <div class="cat-footer">
+                                <div class="f-item"><i class="fi fi-rr-shield-check"></i> <span>Protection Win, Mac,
+                                        Android, iOS</span></div>
+                                <div class="f-item"><i class="fi fi-rr-calculator"></i> <a href="demande-devis.html">*
+                                        Calculateur prix licence</a></div>
+                                <div class="f-item"><i class="fi fi-rr-download"></i> <a href="download.html">*
+                                        Téléchargements</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 2: PROTECTION MAC -->
+                <div class="business-cat-card">
+                    <div class="cat-header">
+                        <i class="fi fi-brands-apple"></i>
+                        <h3>Solutions dédiées macOS</h3>
+                    </div>
+                    <div class="business-cat-body">
+                        <div class="cat-image-side">
+                            <img src="../images/products/img_3705_1481288498_fr.png" alt="ESET Mac Solutions">
+                        </div>
+                        <div class="cat-info-side">
+                            <ul class="business-plist">
+                                <li>
+                                    <span class="p-name">ESET Cybersecurity (Standard)</span>
+                                    <a href="detail-eset-cybersecurity.html" class="p-link">*Fiche et tarifs</a>
+                                </li>
+                                <li>
+                                    <span class="p-name">ESET Cyber Security Pro</span>
+                                    <a href="detail-eset-cyber-security-pro.html" class="p-link">*Fiche et tarifs</a>
+                                </li>
+                            </ul>
+                            <div class="cat-footer">
+                                <div class="f-item"><i class="fi fi-rr-star"></i> <span>Optimisé pour la performance
+                                        Mac</span></div>
+                                <div class="f-item"><i class="fi fi-rr-calculator"></i> <a href="demande-devis.html">*
+                                        Calculateur prix licence</a></div>
+                                <div class="f-item"><i class="fi fi-rr-download"></i> <a href="download.html">*
+                                        Téléchargements</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 3: WINDOWS & MOBILE -->
+                <div class="business-cat-card">
+                    <div class="cat-header">
+                        <i class="fi fi-rr-laptop"></i>
+                        <h3>Windows & Mobile Security</h3>
+                    </div>
+                    <div class="business-cat-body">
+                        <div class="cat-image-side">
+                            <img src="../images/products/img_3157_1700641302_fr.png" alt="ESET Desktop & Mobile">
+                        </div>
+                        <div class="cat-info-side">
+                            <ul class="business-plist">
+                                <li>
+                                    <span class="p-name">ESET NOD32 Antivirus Édition 2026</span>
+                                    <a href="detail-eset-nod32-2026.html" class="p-link">*Fiche et tarifs</a>
+                                </li>
+                                <li>
+                                    <span class="p-name">ESET Mobile Security pour Android</span>
+                                    <a href="detail-eset-mobile-security.html" class="p-link">*Fiche et tarifs</a>
+                                </li>
+                            </ul>
+                            <div class="cat-footer">
+                                <div class="f-item"><i class="fi fi-rr-bolt"></i> <span>Léger, rapide et
+                                        ultra-efficace</span></div>
+                                <div class="f-item"><i class="fi fi-rr-calculator"></i> <a href="demande-devis.html">*
+                                        Calculateur prix licence</a></div>
+                                <div class="f-item"><i class="fi fi-rr-download"></i> <a href="download.html">*
+                                        Téléchargements</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="comparatif.html" class="btn btn-secondary">Comparer toutes les versions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why ESET Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Pourquoi Choisir ESET ?</h2>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-content text-center">
+                        <h3 class="product-title">🏆 Leader Mondial</h3>
+                        <p>Plus de 30 ans d'expertise en cybersécurité</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-content text-center">
+                        <h3 class="product-title">⚡ Performances</h3>
+                        <p>Impact minimal sur votre système</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-content text-center">
+                        <h3 class="product-title">🔄 Mises à jour</h3>
+                        <p>Protection en temps réel contre les nouvelles menaces</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-content text-center">
+                        <h3 class="product-title">💬 Support</h3>
+                        <p>Service client 7J/7 par email</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-content text-center">
+                        <h3 class="product-title">📥 Téléchargement</h3>
+                        <p>Illimité et gratuit</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-content text-center">
+                        <h3 class="product-title">💿 DVD Gratuit</h3>
+                        <p>Sauvegarde sur demande</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../images/products/eset.png" alt="ESET Logo"
+                            style="height: 35px; margin-right: 10px; vertical-align: middle;">
+                        <span style="color: #fff;">ESET</span>
+                        <span style="color: var(--primary-color); margin-left: 8px;">EASY</span>
+                    </div>
+                    <p>
+                        Boutique en ligne officielle de solutions ESET. Protégez votre vie numérique avec les
+                        technologies antivirus les plus récompensées au monde.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fi fi-brands-twitter-alt"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fi fi-brands-linkedin"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fi fi-brands-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product Links -->
+                <div class="footer-section">
+                    <h5>Produits</h5>
+                    <ul class="footer-list">
+                        <li><a href="pour-la-maison.html">Pour la maison</a></li>
+                        <li><a href="pour-lentreprise.html">Pour l'entreprise</a></li>
+                        <li><a href="comparatif.html">Comparatif</a></li>
+                        <li><a href="download.html">Versions d'essai</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div class="footer-section">
+                    <h5>Services</h5>
+                    <ul class="footer-list">
+                        <li><a href="renouvellement-maison.html">Renouvellement</a></li>
+                        <li><a href="augmentation-licence.html">Augmentation</a></li>
+                        <li><a href="login.html">Compte Client</a></li>
+                        <li><a href="demande-devis.html">Aide & Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="footer-section">
+                    <h5>Contact</h5>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fi fi-rr-envelope"></i>
+                            <span>eset.easy@easyservices.tg</span>
+                        </li>
+                        <li>
+                            <i class="fi fi-rr-phone-call"></i>
+                            <span>(+228) 22 20 72 42 / 98 38 41 41</span>
+                        </li>
+                        <li>
+                            <i class="fi fi-rr-marker"></i>
+                            <span>Lomé, Qte Adewui non loin de l'ambassade du Sénégal</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2026 ESET EASY. Tous droits réservés.
+                    <a href="https://easyservices.tg" target="_blank" class="ms-2">Réalisé par EASY SERVICES</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/dropdown-nav.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ESET NOD32 Antivirus pour Kerio Mail Server</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS principaux -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/dropdown-nav.css">
+
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.5.1/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.5.1/uicons-brands/css/uicons-brands.css'>
+
+    <style>
+        /* Accordion Styling */
+        .accordion-header {
+            cursor: pointer;
+            padding: 15px 25px;
+            background: #183884;
+            color: #fff;
+            font-weight: 700;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: left;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion-header::after {
+            content: '▼';
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active {
+            background: #d9710e;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            margin-bottom: 0;
+        }
+
+        .accordion-header.active::after {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-top: none;
+            margin-bottom: 20px;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Overview Cards */
+        .overview-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1 1 300px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Tableau DEMANDES SYSTÈME */
+        .system-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #fff;
+        }
+
+        .system-table th,
+        .system-table td {
+            border: 1px solid #e1e8ed;
+            padding: 15px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .system-table th {
+            background: #f8fbff;
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        .system-table tbody tr:nth-child(even) {
+            background: #fcfcfc;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="company-info">
+                <img src="../images/products/logoeasyservices.png" alt="EASY SERVICES"
+                    style="height: 30px; margin-right: 10px; vertical-align: middle;">
+                <span class="licensed-badge">Partenaire GOLD ESET</span>
+                <a href="mailto:eset.easy@easyservices.tg" class="email-link">eset.easy@easyservices.tg</a>
+            </div>
+            <div class="user-actions">
+                <a href="../pages/login.html" class="user-link">Compte Client</a>
+                <a href="../pages/cart.html" class="cart-link">
+                    Mon panier <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="../images/products/eset.png" alt="ESET Logo"
+                    style="height: 40px; margin-right: 10px; vertical-align: middle;">
+                <span style="color: #17939e;">ESET</span>
+                <span style="color: var(--primary-color); margin-left: 8px;">EASY</span>
+            </div>
+            <button class="menu-toggle" aria-label="Menu"><i class="fi fi-rr-menu-burger"></i></button>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="mobile-nav-header">
+                        <div class="mobile-nav-top">
+                            <img src="../images/products/logoeasyservices.png" alt="EASY SERVICES" class="mobile-logo">
+                            <button class="menu-close"><i class="fi fi-rr-cross"></i></button>
+                        </div>
+                        <div class="mobile-nav-details">
+                            <span class="licensed-badge">Partenaire GOLD ESET</span>
+                            <a href="mailto:eset.easy@easyservices.tg"
+                                class="email-link-mobile">eset.easy@easyservices.tg</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="../index.html" class="nav-link">Accueil</a></li>
+
+                    <!-- Dropdown Produits -->
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Produits <i
+                                class="fi fi-rr-angle-small-down arrow"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-column">
+                                    <h4>Pour la Maison</h4>
+                                    <a href="pour-la-maison.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-home"></i></span>
+                                        <div>
+                                            <strong>Solutions Particuliers</strong>
+                                            <p>Protection pour votre foyer</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="dropdown-column">
+                                    <h4>Pour l'Entreprise</h4>
+                                    <a href="pour-lentreprise.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-building"></i></span>
+                                        <div>
+                                            <strong>Solutions Professionnelles</strong>
+                                            <p>Sécurité pour votre entreprise</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Renouvellements <i
+                                class="fi fi-rr-angle-small-down arrow"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-grid">
+                                <div class="dropdown-column">
+                                    <a href="renouvellement-maison.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-home"></i></span>
+                                        <div>
+                                            <strong>Renouvellement Maison</strong>
+                                            <p>Particuliers et familles</p>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-column">
+                                    <a href="renouvellement-entreprise.html" class="dropdown-item">
+                                        <span class="item-icon"><i class="fi fi-rr-building"></i></span>
+                                        <div>
+                                            <strong>Renouvellement Entreprise</strong>
+                                            <p>Solutions professionnelles</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a href="demande-devis.html" class="nav-link">Demande de Devis</a></li>
+
+                    <li class="nav-item search-container">
+                        <div class="search-box">
+                            <input type="text" class="search-input" placeholder="Rechercher...">
+                            <button class="search-btn" aria-label="Rechercher">
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                    </li>
+
+                    <li class="mobile-nav-actions">
+                        <div class="mobile-actions-divider"></div>
+                        <a href="login.html" class="nav-link user-link-mobile"><i class="fi fi-rr-user"></i>
+                            Compte Client</a>
+                        <a href="cart.html" class="nav-link cart-link-mobile"><i class="fi fi-rr-shopping-cart"></i> Mon
+                            panier <span class="cart-count" style="display:inline-block; margin-left:5px;">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="product-detail-hero">
+            <div class="container product-detail-flex">
+                <div class="product-detail-image">
+                    <img src="../images/products/img_2423_1333714817_fr.png"
+                        alt="ESET NOD32 Antivirus pour Kerio Mail Server">
+                </div>
+                <div class="product-detail-summary">
+                    <h1>ESET NOD32 Antivirus pour Kerio Mail Server</h1>
+                    <p>ESET NOD32 Antivirus pour Kerio Mail Server est un plug-in dédié à la sécurité des serveurs de
+                        messagerie. Il contrôle tout le courrier électronique entrant et sortant.</p>
+                    <div class="product-detail-pricing">
+                        <span class="from-label">Prix :</span>
+                        <span class="main-price">0,00 €</span>
+                        <span class="license-info">Monposte, Abonnement 1 an</span>
+                    </div>
+                    <div class="product-detail-actions">
+                        <button class="btn btn-primary"
+                            onclick="addToCart('kerio-mail-5', 'ESET NOD32 Kerio Mail Server (5 nodes)', 76.00, '1 an', '5 postes')">Acheter</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tarification -->
+        <section class="product-detail-table-section">
+            <div class="container">
+                <h2>Tarification ESET NOD32 Antivirus pour Kerio Mail Server</h2>
+
+                <p>Calculateur de prix licence si nombre de postes différents : <a href="#" id="show-calculator"
+                        class="font-weight-bold"><strong>Cliquez ici</strong></a></p>
+
+                <div id="calculator-container" style="display:none; margin-top:20px;">
+                    <div
+                        style="margin-bottom:20px; background: #f8fbff; padding: 20px; border-radius: 8px; border: 1px solid #e1e8ed;">
+                        <div style="display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap;">
+                            <div class="form-group">
+                                <label for="num-postes">Nombre de postes (min 5) :</label>
+                                <input type="number" id="num-postes" min="5" value="5" step="1"
+                                    style="width:70px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label>Durée :</label>
+                                <select id="subscription-period"
+                                    style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                    <option value="0">Abonnement 1 an</option>
+                                    <option value="1">Abonnement 2 ans</option>
+                                    <option value="2">Abonnement 3 ans</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" style="margin-top: 20px;">
+                        <table class="product-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>Abonnement</th>
+                                    <th>Postes</th>
+                                    <th>Prix unitaire HT</th>
+                                    <th>TOTAL HT/TTC</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calculator-result-body">
+                                <tr>
+                                    <td id="res-duration">Abonnement 1 an</td>
+                                    <td id="res-postes">5</td>
+                                    <td id="res-unit">15.20 €</td>
+                                    <td id="res-total">76.00 € / 76.00 €</td>
+                                    <td><button class="btn btn-primary btn-sm" id="calc-buy-btn">Acheter</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="product-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>Intervalle postes</th>
+                                    <th>Abonnement 1 an</th>
+                                    <th>Abonnement 2 ans</th>
+                                    <th>Abonnement 3 ans</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>De 5 à 10 postes</td>
+                                    <td>15,20 €</td>
+                                    <td>23,10 €</td>
+                                    <td>31,90 €</td>
+                                    <td><button class="btn btn-primary btn-sm"
+                                            onclick="openCalculator(5)">Acheter</button></td>
+                                </tr>
+                                <tr>
+                                    <td>De 11 à 24 postes</td>
+                                    <td>12,80 €</td>
+                                    <td>19,50 €</td>
+                                    <td>26,90 €</td>
+                                    <td><button class="btn btn-primary btn-sm"
+                                            onclick="openCalculator(11)">Acheter</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vue d'ensemble -->
+        <section class="product-detail-accordion-section container" style="margin-top: 40px;">
+            <div class="accordion-item">
+                <button class="accordion-header active">VUE D'ENSEMBLE</button>
+                <div class="accordion-content active">
+                    <p>ESET NOD32 Antivirus pour Kerio Mail Server est un plug-in dédié à la sécurité des serveurs de
+                        messagerie. Il contrôle tout le courrier électronique entrant et sortant, offrant une protection
+                        robuste contre les virus, vers et chevaux de Troie.</p>
+
+                    <div class="overview-cards">
+                        <div class="card">
+                            <h3>Fonctionnalités Clés</h3>
+                            <ul>
+                                <li>Mises à jour en temps réel via NOD32 pour Windows</li>
+                                <li>Analyse des pièces jointes et du corps des e-mails</li>
+                                <li>Filtrage des pièces jointes (masques ou types MIME)</li>
+                                <li>Mise en quarantaine des e-mails infectés avant nettoyage</li>
+                                <li>Installation et configuration faciles avec la console Kerio</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Qualité Récompensée</h3>
+                            <p>ESET détient le record de récompenses VB100 de Virus Bulletin. Notre moteur NOD32 est
+                                reconnu pour sa détection proactive et sa légèreté exceptionnelle sur le système.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Technologie ThreatSense®</h3>
+                            <p>Système d'intelligence artificielle nuancé et hautement optimisé. Utilise l'heuristique
+                                avancée de nouvelle génération pour détecter les menaces inconnues (Zero-Day) avant les
+                                mises à jour de signatures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demandes Système -->
+        <section class="product-detail-accordion-section container">
+            <div class="accordion-item">
+                <button class="accordion-header">DEMANDES SYSTÈME</button>
+                <div class="accordion-content">
+                    <table class="system-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Systèmes & Serveurs Supportés</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Systèmes compatibles</strong></td>
+                                <td>Windows NT 4.0 / 2000 / XP / 2003</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lotus Domino</strong></td>
+                                <td>Versions R5, R6, R7, R8</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 ESET EASY. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/dropdown-nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Accordéon
+            const headers = document.querySelectorAll('.accordion-header');
+            headers.forEach(header => {
+                header.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    this.nextElementSibling.classList.toggle('active');
+                });
+            });
+
+            // Toggle Calculator
+            const showCalcBtn = document.getElementById("show-calculator");
+            const calcContainer = document.getElementById("calculator-container");
+            const numInput = document.getElementById("num-postes");
+            const periodSelect = document.getElementById("subscription-period");
+            const resDuration = document.getElementById("res-duration");
+            const resPostes = document.getElementById("res-postes");
+            const resUnit = document.getElementById("res-unit");
+            const resTotal = document.getElementById("res-total");
+            const calcBuyBtn = document.getElementById("calc-buy-btn");
+
+            showCalcBtn?.addEventListener("click", function (e) {
+                e.preventDefault();
+                calcContainer.style.display = calcContainer.style.display === "none" ? "block" : "none";
+                updatePrice();
+            });
+
+            const pricing = [
+                { min: 5, max: 10, prices: [15.20, 23.10, 31.90] },
+                { min: 11, max: 24, prices: [12.80, 19.50, 26.90] }
+            ];
+
+            function updatePrice() {
+                let n = parseInt(numInput.value) || 5;
+                if (n < 5) n = 5;
+                if (n > 24) n = 24; // Limit to what's provided or show "Sur Devis" if higher
+                numInput.value = n;
+
+                let pIdx = parseInt(periodSelect.value);
+                let periods = ["Abonnement 1 an", "Abonnement 2 ans", "Abonnement 3 ans"];
+
+                let tier = pricing.find(p => n >= p.min && n <= p.max) || pricing[pricing.length - 1];
+                let unit = tier.prices[pIdx];
+                let total = unit * n;
+
+                resDuration.textContent = periods[pIdx];
+                resPostes.textContent = n;
+                resUnit.textContent = unit.toFixed(2) + " €";
+                resTotal.textContent = total.toFixed(2) + " € / " + total.toFixed(2) + " €";
+
+                if (calcBuyBtn) {
+                    calcBuyBtn.setAttribute("onclick", `addToCart('kerio-mail-5', 'ESET NOD32 Kerio Mail Server', ${total.toFixed(2)}, '${periods[pIdx]}', '${n} postes')`);
+                }
+            }
+
+            window.openCalculator = function (qty) {
+                if (calcContainer && numInput) {
+                    calcContainer.style.display = "block";
+                    numInput.value = qty;
+                    updatePrice();
+                    calcContainer.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            numInput?.addEventListener("input", updatePrice);
+            periodSelect?.addEventListener("change", updatePrice);
+        });
+    </script>
+    <script src="../js/cart.js"></script>
+</body>
+
+</html>
