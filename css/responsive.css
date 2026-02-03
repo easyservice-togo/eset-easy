@@ -310,13 +310,7 @@
         width: 100%;
     }
 
-    .product-badge.orange {
-        position: static;
-        transform: none;
-        margin: 0 auto 10px;
-        display: table;
-        /* Center based on content */
-    }
+
 
     /* Duo & Enterprise Sections */
     .products-duo {
